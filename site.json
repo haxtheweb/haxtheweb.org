@@ -16,7 +16,7 @@
                 "pathauto": true
             },
             "created": 1795116204,
-            "updated": 1795618283,
+            "updated": 1795899874,
             "git": {
                 "vendor": "github",
                 "branch": "master",
@@ -402,15 +402,22 @@
             "id": "item-a3b807d2-3eb9-4e43-ab5a-44078e04661f",
             "indent": 0,
             "location": "pages/item-a3b807d2-3eb9-4e43-ab5a-44078e04661f/index.html",
-            "slug": "who-its-for",
+            "slug": "who-s-it-for",
             "order": 3,
             "parent": null,
             "title": "Who's it for?",
-            "description": "",
+            "description": "Find where you fitBuild course sites and open textbooks that outlive the LMS. Import a Canvas export, get accessible, print-friendly pages people can find, and keep the content when the contract chang",
             "metadata": {
                 "published": true,
                 "created": 1795116206,
-                "updated": 1795116206
+                "updated": 1795899874,
+                "overridePathauto": false,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 1,
+                "videos": [],
+                "images": [],
+                "files": []
             }
         },
         {
