@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <script>
     // attempt to correctly set the base without knowing where we're installed fully...
-    if (document.location.pathname.indexOf('/_sites/') != -1) {
+    // haxtheweb/issues#3427: a static export (site:build-static) or a generator
+    // that knows where the site lives says so in <meta name="haxcms-base-path">
+    // ahead of this script. A path ("/dept/handbook/") is the base as given.
+    // "./" is the folder this file was loaded from: a static host serves the
+    // site's index.html for its own folder, and deep links come back through
+    // 404.html as <folder>/?p=/route.
+    var haxcmsBasePath = document.querySelector ? document.querySelector('meta[name="haxcms-base-path"]') : null;
+    haxcmsBasePath = haxcmsBasePath ? String(haxcmsBasePath.getAttribute('content') || '').trim() : '';
+    if (haxcmsBasePath === './') {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.lastIndexOf('/') + 1) + "' />");
+    }
+    else if (/^\/(?!\/)([^'"<>\s\\]*\/)?$/.test(haxcmsBasePath)) {
+      document.write("<base href='" + haxcmsBasePath + "' />");
+    }
+    else if (document.location.pathname.indexOf('/_sites/') != -1) {
       document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.indexOf('/', document.location.pathname.indexOf('/_sites/') + 8)) + "/' />");
     }
     else if (document.location.pathname.indexOf('/sites/') != -1) {
@@ -123,6 +137,19 @@
 
   </style>
   <style id="loadingstyles">
+    /* haxtheweb/issues#3428: the page the server rendered sits under the
+       opaque loading screen until the site is ready. Hidden there, the
+       theme taking it over is not a layout shift (nobody could see it, but
+       CLS counted the whole viewport moving). It shows again the moment the
+       loading screen starts to dissolve (aria-busy="false").
+       haxtheweb/issues#3431: the theme is named too. Themes reveal
+       themselves with their own :host visibility once they have rendered,
+       which overrode the hidden they inherit here, so a theme still settling
+       under the loading screen counted as layout shift. */
+    body:has(> #loading[aria-busy="true"]) haxcms-site-builder,
+    body:has(> #loading[aria-busy="true"]) haxcms-site-builder > .haxcms-theme-element {
+      visibility: hidden;
+    }
     haxcms-site-builder {
       display: flow-root;
     }
@@ -303,6 +330,18 @@
       }
     }
   </style>
+  <noscript>
+    <!-- without JavaScript the site never finishes loading, so drop the
+         loading screen and show the page the server rendered -->
+    <style>
+      #loading {
+        display: none !important;
+      }
+      haxcms-site-builder {
+        visibility: visible !important;
+      }
+    </style>
+  </noscript>
   <script id="loadingscript">
     globalThis.dataLayer = globalThis.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -386,6 +425,25 @@
         // to ~900ms more on slow devices.
         dissolveLoading(loadingEl, true);
       }
+      // haxtheweb/issues#3431: a safety net for a page that never announces
+      // its body. It used to lift 2.5 s after haxcms-ready whatever the theme
+      // held, which showed an empty theme whenever the theme took longer to
+      // load. Now it waits until the theme holds something and is no longer
+      // busy (page content, a 404 or an internal route all count), and gives
+      // up 10 s after haxcms-ready.
+      function hideWhenSettled(delay) {
+        var waited = delay;
+        function check() {
+          var theme = document.querySelector('haxcms-site-builder > .haxcms-theme-element');
+          if ((theme && theme.childNodes.length > 0 && !theme.hasAttribute('aria-busy')) || waited >= 10000) {
+            hideLoading();
+            return;
+          }
+          waited += 250;
+          setTimeout(check, 250);
+        }
+        setTimeout(check, delay);
+      }
       function hideLoading() {
         if (loadingDismissed) {
           return;
@@ -414,9 +472,7 @@
           setTimeout(function () {
             loadAnalyticsFromManifest();
           }, 150);
-          setTimeout(function () {
-            hideLoading();
-          }, 2500);
+          hideWhenSettled(2500);
         },
         { once: true }
       );
@@ -467,15 +523,25 @@
     (function () {
       try {
         var ls = globalThis.localStorage;
-        var stored = ls ? ls.getItem('app-hax-darkMode') : null;
-        var dark = stored !== null
-          ? stored === 'true'
-          : !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) {
-          document.body.classList.add('dark-mode');
-        } else {
-          document.body.classList.remove('dark-mode');
+        var dark = null;
+        // the site's own choice: hax.darkMode in the user-scaffold profile
+        try {
+          var m = JSON.parse((ls && ls.getItem('user-scaffold-ltMemory')) || '{}');
+          var p = m && m.profile && m.profile.preferences;
+          if (p && typeof p['hax.darkMode'] === 'boolean') {
+            dark = p['hax.darkMode'];
+          }
+        } catch (e) {}
+        // the key it was kept under before
+        if (dark === null && ls && ls.getItem('app-hax-darkMode') !== null) {
+          dark = ls.getItem('app-hax-darkMode') === 'true';
         }
+        if (dark === null) {
+          dark = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+        // always one of the two: a light site stays light on a dark system
+        document.body.classList.toggle('dark-mode', dark);
+        document.body.classList.toggle('light-mode', !dark);
       } catch (e) {}
     })();
     globalThis.MicroFrontendRegistryConfig = globalThis.MicroFrontendRegistryConfig || {};

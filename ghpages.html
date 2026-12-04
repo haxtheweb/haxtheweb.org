@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <script>
     // attempt to correctly set the base without knowing where we're installed fully...
-    if (document.location.pathname.indexOf('/_sites/') != -1) {
+    // haxtheweb/issues#3427: a static export (site:build-static) or a generator
+    // that knows where the site lives says so in <meta name="haxcms-base-path">
+    // ahead of this script. A path ("/dept/handbook/") is the base as given.
+    // "./" is the folder this file was loaded from: a static host serves the
+    // site's index.html for its own folder, and deep links come back through
+    // 404.html as <folder>/?p=/route.
+    var haxcmsBasePath = document.querySelector ? document.querySelector('meta[name="haxcms-base-path"]') : null;
+    haxcmsBasePath = haxcmsBasePath ? String(haxcmsBasePath.getAttribute('content') || '').trim() : '';
+    if (haxcmsBasePath === './') {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.lastIndexOf('/') + 1) + "' />");
+    }
+    else if (/^\/(?!\/)([^'"<>\s\\]*\/)?$/.test(haxcmsBasePath)) {
+      document.write("<base href='" + haxcmsBasePath + "' />");
+    }
+    else if (document.location.pathname.indexOf('/_sites/') != -1) {
       document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.indexOf('/', document.location.pathname.indexOf('/_sites/') + 8)) + "/' />");
     }
     else if (document.location.pathname.indexOf('/sites/') != -1) {
@@ -29,7 +43,9 @@
       seoTag.setAttribute('content', document.location.href);
     }
   </script>
-  <script>
+  <script data-haxcms-cdn-check>
+    // decides where build/ comes from; site:build-static replaces this with
+    // its own answer when it knows it (haxtheweb/issues#3429)
     (function() {
       var cdn = "./";
       try {
@@ -41,52 +57,24 @@
         }
       } catch (e) {}
       globalThis.__appCDN = cdn;
-      if (cdn !== "./") {
-        var cdns = [
-          'https://cdn.hax.cloud/cdn/',
-          'https://cdn.webcomponents.psu.edu/cdn/'
-        ];
-        var preloads = document.querySelectorAll('link[rel="modulepreload"]');
-        for (var i = 0; i < preloads.length; i++) {
-          var href = preloads[i].getAttribute('href');
-          if (href && href.indexOf('./build/') === 0) {
-            preloads[i].setAttribute('href', cdn + href.substring(2));
+      // haxtheweb/issues#3428: the import map is written here, once the
+      // check above knows where build/ comes from, so a custom theme in
+      // custom/build/ imports @haxtheweb/* from that same place. A fixed map
+      // in the markup always pointed at the CDN, so a site that ships its own
+      // build/ ran core from ./build/ and the custom theme from the CDN: two
+      // copies of every element it imported. An import map added by a script
+      // counts as long as no module has started loading, and nothing has yet.
+      var importmap = document.createElement("script");
+      importmap.type = "importmap";
+      importmap.textContent = JSON.stringify({
+        scopes: {
+          "./custom/build/": {
+            "@haxtheweb/": cdn + "build/es6/node_modules/@haxtheweb/"
           }
         }
-        var baseCss = document.querySelector('link[rel="preload"][as="style"]');
-        if (baseCss && baseCss.getAttribute('href') && baseCss.getAttribute('href').indexOf('./build/') === 0) {
-          baseCss.setAttribute('href', cdn + baseCss.getAttribute('href').substring(2));
-        }
-        var importmap = document.querySelector('script[type="importmap"]');
-        if (importmap) {
-          try {
-            var map = JSON.parse(importmap.textContent);
-            if (map.scopes) {
-              Object.keys(map.scopes).forEach(function(scope) {
-                Object.keys(map.scopes[scope]).forEach(function(key) {
-                  var val = map.scopes[scope][key];
-                  cdns.forEach(function(oldCdn) {
-                    if (val.indexOf(oldCdn) === 0) {
-                      map.scopes[scope][key] = cdn + val.substring(oldCdn.length);
-                    }
-                  });
-                });
-              });
-            }
-            importmap.textContent = JSON.stringify(map);
-          } catch (e) {}
-        }
-      }
+      });
+      document.currentScript.after(importmap);
     })();
-  </script>
-  <script type="importmap">
-    {
-      "scopes": {
-        "./custom/build/": {
-          "@haxtheweb/": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/"
-        }
-      }
-    }
   </script>
   <link rel="llms" href="llms.txt" title="LLM Content Map">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="Markdown Summary">
@@ -101,21 +89,24 @@
   <meta name="og:url" property="og:url" content="/" data-managed-seo />
   <meta name="twitter:site" property="twitter:site" content="/" data-managed-seo />
   <!-- build.js and build-haxcms.js are loaded via script at the end of body; removing redundant preload -->
-  <link rel="preload" href="./wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
+  <link rel="preload" data-haxcms-cdn-href="./wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
   <!-- Static fallback shell modulepreload set (see the matching comment in
        boilerplate/site/index.html). The dynamic publish/render path replaces
        this with a graph-driven, capped set from wc-registry-graph.json via
        HAXCMS.buildShellModulepreloadPaths; the ./build/ prefix shape is
-       preserved so the CDN-fallback rewriter below keeps working. -->
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-router.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/HAXCMSThemeWiring.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js" crossorigin="anonymous" />
-  <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/utils/utils.js" crossorigin="anonymous" />
-  <link rel="preload" href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css" as="style" />
+       preserved so the CDN-fallback rewriter below keeps working. The paths
+       are in data-haxcms-cdn-href, not href, so nothing is requested until
+       data-haxcms-cdn-preloads below points them at this site or the CDN
+       (haxtheweb/issues#3428). -->
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-router.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/HAXCMSThemeWiring.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/utils/utils.js" crossorigin="anonymous" />
+  <link rel="preload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css" as="style" />
   <meta name="generator" content="HAXcms">
   <link rel="manifest" href="manifest.json">
   <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
@@ -173,7 +164,45 @@
     }
 
   </style>
+  <script data-haxcms-cdn-preloads>
+    // haxtheweb/issues#3428: the shell's preload hints carry their path in
+    // data-haxcms-cdn-href instead of href. With an href in the markup the
+    // browser fetched ./build/ as soon as it saw the link, before the check
+    // at the top of <head> had chosen where build/ is served from, so hosts
+    // without build/ answered every hint with a 404 and the CDN copy was
+    // only requested later by build.js. This runs after the managed head and
+    // points each hint at the place that check chose.
+    (function () {
+      var cdn = globalThis.__appCDN || "./";
+      var links = document.querySelectorAll("link[data-haxcms-cdn-href]");
+      // only the shell's own files (build/ modules, styles and fonts, and
+      // wc-registry.json) are given an address: never a URL with a scheme
+      var shellFile = /^(?:build\/[\w@.\/-]+|wc-registry\.json)$/;
+      for (var i = 0; i < links.length; i++) {
+        var path = links[i].getAttribute("data-haxcms-cdn-href") || "";
+        if (path.indexOf("./") === 0) {
+          path = path.substring(2);
+        }
+        if (shellFile.test(path) && path.indexOf("..") === -1) {
+          links[i].setAttribute("href", cdn + path);
+        }
+      }
+    })();
+  </script>
   <style id="loadingstyles">
+    /* haxtheweb/issues#3428: the page the server rendered sits under the
+       opaque loading screen until the site is ready. Hidden there, the
+       theme taking it over is not a layout shift (nobody could see it, but
+       CLS counted the whole viewport moving). It shows again the moment the
+       loading screen starts to dissolve (aria-busy="false").
+       haxtheweb/issues#3431: the theme is named too. Themes reveal
+       themselves with their own :host visibility once they have rendered,
+       which overrode the hidden they inherit here, so a theme still settling
+       under the loading screen counted as layout shift. */
+    body:has(> #loading[aria-busy="true"]) haxcms-site-builder,
+    body:has(> #loading[aria-busy="true"]) haxcms-site-builder > .haxcms-theme-element {
+      visibility: hidden;
+    }
     haxcms-site-builder {
       display: flow-root;
     }
@@ -354,6 +383,18 @@
       }
     }
   </style>
+  <noscript>
+    <!-- without JavaScript the site never finishes loading, so drop the
+         loading screen and show the page the server rendered -->
+    <style>
+      #loading {
+        display: none !important;
+      }
+      haxcms-site-builder {
+        visibility: visible !important;
+      }
+    </style>
+  </noscript>
   <script id="loadingscript">
     globalThis.dataLayer = globalThis.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -437,6 +478,25 @@
         // to ~900ms more on slow devices.
         dissolveLoading(loadingEl, true);
       }
+      // haxtheweb/issues#3431: a safety net for a page that never announces
+      // its body. It used to lift 2.5 s after haxcms-ready whatever the theme
+      // held, which showed an empty theme whenever the theme took longer to
+      // load. Now it waits until the theme holds something and is no longer
+      // busy (page content, a 404 or an internal route all count), and gives
+      // up 10 s after haxcms-ready.
+      function hideWhenSettled(delay) {
+        var waited = delay;
+        function check() {
+          var theme = document.querySelector('haxcms-site-builder > .haxcms-theme-element');
+          if ((theme && theme.childNodes.length > 0 && !theme.hasAttribute('aria-busy')) || waited >= 10000) {
+            hideLoading();
+            return;
+          }
+          waited += 250;
+          setTimeout(check, 250);
+        }
+        setTimeout(check, delay);
+      }
       function hideLoading() {
         if (loadingDismissed) {
           return;
@@ -465,9 +525,7 @@
           setTimeout(function () {
             loadAnalyticsFromManifest();
           }, 150);
-          setTimeout(function () {
-            hideLoading();
-          }, 2500);
+          hideWhenSettled(2500);
         },
         { once: true }
       );
@@ -518,15 +576,25 @@
     (function () {
       try {
         var ls = globalThis.localStorage;
-        var stored = ls ? ls.getItem('app-hax-darkMode') : null;
-        var dark = stored !== null
-          ? stored === 'true'
-          : !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) {
-          document.body.classList.add('dark-mode');
-        } else {
-          document.body.classList.remove('dark-mode');
+        var dark = null;
+        // the site's own choice: hax.darkMode in the user-scaffold profile
+        try {
+          var m = JSON.parse((ls && ls.getItem('user-scaffold-ltMemory')) || '{}');
+          var p = m && m.profile && m.profile.preferences;
+          if (p && typeof p['hax.darkMode'] === 'boolean') {
+            dark = p['hax.darkMode'];
+          }
+        } catch (e) {}
+        // the key it was kept under before
+        if (dark === null && ls && ls.getItem('app-hax-darkMode') !== null) {
+          dark = ls.getItem('app-hax-darkMode') === 'true';
         }
+        if (dark === null) {
+          dark = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+        // always one of the two: a light site stays light on a dark system
+        document.body.classList.toggle('dark-mode', dark);
+        document.body.classList.toggle('light-mode', !dark);
       } catch (e) {}
     })();
     globalThis.MicroFrontendRegistryConfig = globalThis.MicroFrontendRegistryConfig || {};
