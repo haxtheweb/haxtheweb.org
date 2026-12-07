@@ -102,4 +102,10 @@
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://haxtheweb.org/future-traveler</loc>
+    <lastmod>2026-12-07T19:12:56.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>

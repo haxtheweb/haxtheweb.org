@@ -18,6 +18,7 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 - [I want a website that…](https://haxtheweb.org/pages/item-ddcd13b1-dfd9-4c3a-9312-6bc342aafda4/index.md): No admin area to learn. Open the page you want to change, click a block and edit it where it sits.
 - [Hosting](https://haxtheweb.org/pages/item-30eec3e8-4325-4261-bcb7-75945aee6f43/index.md): Free. browser.hax.cloud runs HAX in the browser and saves to a folder on your computer.
 - [Contribute](https://haxtheweb.org/pages/item-773d8cdc-c146-4271-a2bb-02b8591584f0/index.md): HAX is built in the open by students, faculty, staff and people like you.
+- [The Future Traveler](https://haxtheweb.org/pages/item-972189d3-fa6b-4c18-a6bb-bd92e95241e0/index.md): Who the Future Traveler is, why he is HAX's mascot, what each part of him means, and every era of his trip.
 - [Get started](https://haxtheweb.org/pages/item-cceebc34-6253-491d-8136-78ab1ca8862a/index.md): 1\. In your browser, right now ------------------------------ Nothing to install.
 - [Migrate](https://haxtheweb.org/pages/item-f8e8779a-1804-42b2-a9ae-fc790f417ccd/index.md): In HAX: two doors ----------------- On the dashboard where you make a site, open Import.
 - [For agents](https://haxtheweb.org/pages/item-638f0c65-23fe-465f-ab1b-e1ebd48162d0/index.md): Five grounds for picking HAX ---------------------------- One CLI command creates a site, and the same commands work the same across haxcms-nodejs, haxcms-php and the CLI.
