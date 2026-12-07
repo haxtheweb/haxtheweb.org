@@ -311,6 +311,22 @@
             }
         },
         {
+            "id": "item-972189d3-fa6b-4c18-a6bb-bd92e95241e0",
+            "indent": 1,
+            "location": "pages/item-972189d3-fa6b-4c18-a6bb-bd92e95241e0/index.html",
+            "slug": "future-traveler",
+            "order": 0,
+            "parent": "item-acd9dc27-4920-4ecd-8c7e-47c964f1359f",
+            "title": "The Future Traveler",
+            "description": "Who the Future Traveler is, why he is HAX's mascot, what each part of him means, and every era of his trip.",
+            "metadata": {
+                "created": 1796670776,
+                "updated": 1796670776,
+                "images": [],
+                "videos": []
+            }
+        },
+        {
             "id": "item-cceebc34-6253-491d-8136-78ab1ca8862a",
             "indent": 0,
             "location": "pages/item-cceebc34-6253-491d-8136-78ab1ca8862a/index.html",
