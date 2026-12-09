@@ -234,6 +234,10 @@
                     {
                         "label": "Report an issue",
                         "url": "https://github.com/haxtheweb/issues/issues"
+                    },
+                    {
+                        "label": "Service status",
+                        "url": "https://status.hax.cloud"
                     }
                 ],
                 "remixStories": [
