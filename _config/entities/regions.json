@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "haxtheweb-org-eyebrow",
+      "title": "Eyebrow",
+      "location": "regions/haxtheweb-org-eyebrow.html",
+      "order": 0,
+      "metadata": {
+        "region": "header",
+        "visibility": "page",
+        "page": "item-ddcd13b1-dfd9-4c3a-9312-6bc342aafda4"
+      }
+    },
+    {
+      "id": "haxtheweb-org-payoff",
+      "title": "Payoff",
+      "location": "regions/haxtheweb-org-payoff.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerSecondary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    },
+    {
+      "id": "haxtheweb-org-footer",
+      "title": "Footer",
+      "location": "regions/haxtheweb-org-footer.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ]
+}
