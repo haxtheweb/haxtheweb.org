@@ -37,7 +37,6 @@
             "name": "HAX marketing",
             "designSystem": "future-traveler",
             "variables": {
-                "network": "hax",
                 "cta": "Start building",
                 "heroAction": "Pick a starter",
                 "art": [
