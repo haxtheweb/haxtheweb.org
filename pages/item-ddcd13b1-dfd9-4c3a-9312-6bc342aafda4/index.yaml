@@ -26,8 +26,8 @@ content: >-
   over a selected bulleted list, block settings in a side panel, and save and
   cancel in the top bar."><p>No admin area to learn. Open the page you want to
   change, click a block and edit it where it sits. Move it, swap it for another
-  block, or open its settings beside it.</p><p>Every block is tested for
-  contrast, keyboard use and screen readers before it
+  block, or open its settings beside it.</p><p>Every block is checked for
+  contrast, keyboard use and the names and roles screen readers rely on before it
   ships.</p><p><hax-story-link story="stories/42ac864d"
   about="Edit"></hax-story-link></p></hax-feature-row><hax-feature-row
   eyebrow="Merlin" heading="Say what you want. Merlin finds it."

@@ -344,7 +344,7 @@
       "cells": {
         "hax": {
           "r": "y",
-          "note": "Tested for contrast, keyboard and screen readers before it ships"
+          "note": "Checked for contrast, keyboard use and screen reader names and roles before it ships"
         },
         "wordpress": {
           "r": "p",
