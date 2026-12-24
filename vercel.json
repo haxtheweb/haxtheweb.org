@@ -27,5 +27,24 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": {
+            "re": ".*(json|markdown).*"
+          }
+        }
+      ],
+      "destination": "/api/haxcms-not-found?missing=/:path*"
+    },
+    {
+      "source": "/:file(.*\\.(?:json|md))",
+      "destination": "/api/haxcms-not-found?missing=/:file"
+    }
   ]
 }

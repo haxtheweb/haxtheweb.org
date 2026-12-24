@@ -29,6 +29,21 @@
             "sameAs": [
                 "https://github.com/haxtheweb",
                 "https://github.com/haxtheweb/haxtheweb.org"
+            ],
+            "keywords": [
+                "HAX",
+                "HAXTheWeb",
+                "open web publishing",
+                "HAXcms",
+                "accessible web components",
+                "block editor",
+                "open source website builder",
+                "static site publishing",
+                "course authoring",
+                "open educational resources"
+            ],
+            "mcp": [
+                "https://mcp.hax.cloud/mcp"
             ]
         },
         "theme": {
