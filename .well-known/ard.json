@@ -1,0 +1,79 @@
+{
+    "specVersion": "1.0",
+    "host": {
+        "displayName": "HAX",
+        "documentationUrl": "https://haxtheweb.org/llms.txt"
+    },
+    "entries": [
+        {
+            "identifier": "urn:air:haxtheweb.org:api:site",
+            "displayName": "HAX site API",
+            "type": "application/vnd.oai.openapi+json",
+            "url": "https://haxtheweb.org/x/api/openapi.json?profile=public",
+            "description": "Read this site's pages, outline and search without logging in.",
+            "tags": [
+                "haxcms",
+                "openapi",
+                "read-only"
+            ],
+            "auth": {
+                "status": "none"
+            }
+        },
+        {
+            "identifier": "urn:air:haxtheweb.org:skill:hax-site-structure",
+            "displayName": "hax-site-structure",
+            "type": "application/agent-skills+md",
+            "url": "https://haxtheweb.org/.well-known/agent-skills/hax-site-structure/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "Read and navigate an existing HAXcms site from its portable files: site.json, pages/, files/, theme, basePath, wc-registry.json. Load FIRST when an agent lands on any HAXsite or deployment."
+        },
+        {
+            "identifier": "urn:air:haxtheweb.org:skill:hax-content-authoring",
+            "displayName": "hax-content-authoring",
+            "type": "application/agent-skills+md",
+            "url": "https://haxtheweb.org/.well-known/agent-skills/hax-content-authoring/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "Author HAX page HTML with valid HAX-capable web components and DDD attributes. Use when writing or editing pages/, choosing input, icon, button or media components, or creating pages via the hax CLI. Keeps content portable and editable in the HAX editor."
+        },
+        {
+            "identifier": "urn:air:haxtheweb.org:skill:hax-managed-files",
+            "displayName": "hax-managed-files",
+            "type": "application/agent-skills+md",
+            "url": "https://haxtheweb.org/.well-known/agent-skills/hax-managed-files/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "Know which HAXcms files are generated (rebuild, never hand-edit) versus authored. Load before editing a managed file or running a build: no ubiquity script, no top-level monorepo build, local hax CLI instead of npx."
+        },
+        {
+            "identifier": "urn:air:haxtheweb.org:skill:hax-design-system",
+            "displayName": "hax-design-system",
+            "type": "application/agent-skills+md",
+            "url": "https://haxtheweb.org/.well-known/agent-skills/hax-design-system/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "Apply the DDD (Design, Develop, Deliver) design system and manage SimpleColors legacy usage. Use when styling components, auditing CSS for DDD compliance, migrating from SimpleColors, creating new themes, or building admin surfaces (site admin, outline-designer, system admin) with HAX UI, DDD's admin layer."
+        },
+        {
+            "identifier": "urn:air:haxtheweb.org:skill:hax-a11y-audit",
+            "displayName": "hax-a11y-audit",
+            "type": "application/agent-skills+md",
+            "url": "https://haxtheweb.org/.well-known/agent-skills/hax-a11y-audit/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "READ-ONLY WCAG 2.2 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA, target size) with HAX remediation. Use for \"is this accessible\" or \"audit for WCAG\". Diagnoses only; hands off to hax-site-building."
+        }
+    ]
+}
