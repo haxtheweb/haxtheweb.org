@@ -28,6 +28,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/developers",
+      "destination": "https://hax.cloud/developers",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/:path*",
