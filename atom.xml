@@ -3,7 +3,7 @@
   <title>HAX</title>
   <link href="https://haxtheweb.org/" rel="self" />
   <subtitle>HAX: free, open web publishing you keep. Why it is for you, and every way to get it.</subtitle>
-  <updated>2026-11-28T21:04:34.000Z</updated>
+  <updated>2027-01-01T06:46:03.000Z</updated>
   <author>
       <name></name>
   </author>
@@ -101,9 +101,9 @@ Never edit site.json by hand; use hax site commands.</template></code-sample></a
   <entry>
     <title>Migrate</title>
     <id>item-f8e8779a-1804-42b2-a9ae-fc790f417ccd</id>
-    <updated>2026-11-19T19:23:25.000Z</updated>
+    <updated>2027-01-01T06:45:59.000Z</updated>
     <published>2026-11-19T19:23:25.000Z</published>
-    <summary></summary>
+    <summary>Leaving one of these? Each guide says what you have, what it becomes in HAX, what HAX does not do yet, and how to move. Plugins, widgets, posts and page builders. Content types, Paragraphs, Views and </summary>
     <link href="https://haxtheweb.org/migrate"/>
     
     <content type="html">
@@ -331,9 +331,9 @@ create_site_from_document or import_document, or send me to Import in HAX.</temp
   <entry>
     <title>Move from WordPress</title>
     <id>item-afd8c8e3-0d78-4cd7-9812-11ac5c89b3db</id>
-    <updated>2027-01-01T06:37:15.000Z</updated>
+    <updated>2027-01-01T06:45:57.000Z</updated>
     <published>2027-01-01T06:37:15.000Z</published>
-    <summary>What your WordPress site becomes in HAX: pages, themes, widgets and plugins, what is missing, and the steps to move.</summary>
+    <summary>Most WordPress sites are pages, a menu, a contact form and a handful of plugins that keep the rest running. All of that has a place in HAX. This page says what becomes of each part, what HAX cannot do</summary>
     <link href="https://haxtheweb.org/move-from-wordpress"/>
     
     <content type="html">
@@ -347,9 +347,9 @@ hax serve</template></code-sample><p>When it is right, <a href="hosting">pick wh
   <entry>
     <title>Move from Drupal</title>
     <id>item-a7fd9c42-aea2-4e73-a2c4-f9b36d44ec2d</id>
-    <updated>2027-01-01T06:37:16.000Z</updated>
+    <updated>2027-01-01T06:46:00.000Z</updated>
     <published>2027-01-01T06:37:16.000Z</published>
-    <summary>What your Drupal site becomes in HAX: content types, Paragraphs, Views, blocks and modules, what is missing, and the steps to move.</summary>
+    <summary>Drupal gives you parts to build a system from. Many Drupal sites ended up being pages, a few lists and a form, with a team to keep it all upgraded. If that is yours, HAX is a smaller thing to own. If </summary>
     <link href="https://haxtheweb.org/move-from-drupal"/>
     
     <content type="html">
@@ -362,9 +362,9 @@ hax serve</template></code-sample><p>When it is right, <a href="hosting">pick wh
   <entry>
     <title>Move from Joomla</title>
     <id>item-986f1b92-3322-4c62-b348-07fb64055b9f</id>
-    <updated>2027-01-01T06:37:17.000Z</updated>
+    <updated>2027-01-01T06:46:01.000Z</updated>
     <published>2027-01-01T06:37:17.000Z</published>
-    <summary>What your Joomla site becomes in HAX: articles, menus, modules, templates and extensions, what is missing, and the steps to move.</summary>
+    <summary>Joomla keeps articles in one place, menus in another and modules in a third, and a page is where they meet. In HAX a page is one thing: its words, its place in the menu and its address together. This </summary>
     <link href="https://haxtheweb.org/move-from-joomla"/>
     
     <content type="html">
@@ -376,9 +376,9 @@ hax serve</template></code-sample><p>When it is right, <a href="hosting">pick wh
   <entry>
     <title>Move from Grav</title>
     <id>item-58534b95-73b8-4759-a430-d440c94888d0</id>
-    <updated>2027-01-01T06:37:18.000Z</updated>
+    <updated>2027-01-01T06:46:03.000Z</updated>
     <published>2027-01-01T06:37:18.000Z</published>
-    <summary>What your Grav site becomes in HAX: markdown pages, modular pages, Flex objects, themes and plugins, what is missing, and the steps to move.</summary>
+    <summary>Grav and HAX agree on the main thing: a site should be files you can read, with no database. Moving is less a rescue than a change of editor. You write on the page instead of in markdown, and pages ar</summary>
     <link href="https://haxtheweb.org/move-from-grav"/>
     
     <content type="html">
