@@ -323,6 +323,25 @@
             }
         },
         {
+            "id": "item-afd8c8e3-0d78-4cd7-9812-11ac5c89b3db",
+            "indent": 2,
+            "location": "pages/item-afd8c8e3-0d78-4cd7-9812-11ac5c89b3db/index.html",
+            "slug": "move-from-wordpress",
+            "order": 0,
+            "parent": "item-f8e8779a-1804-42b2-a9ae-fc790f417ccd",
+            "title": "Move from WordPress",
+            "description": "What your WordPress site becomes in HAX: pages, themes, widgets and plugins, what is missing, and the steps to move.",
+            "metadata": {
+                "published": true,
+                "locked": false,
+                "hideInMenu": false,
+                "created": 1798785435,
+                "updated": 1798785435,
+                "images": [],
+                "videos": []
+            }
+        },
+        {
             "id": "item-cceebc34-6253-491d-8136-78ab1ca8862a",
             "indent": 0,
             "location": "pages/item-cceebc34-6253-491d-8136-78ab1ca8862a/index.html",
@@ -350,6 +369,63 @@
                 "published": true,
                 "created": 1795116205,
                 "updated": 1795116205
+            }
+        },
+        {
+            "id": "item-a7fd9c42-aea2-4e73-a2c4-f9b36d44ec2d",
+            "indent": 2,
+            "location": "pages/item-a7fd9c42-aea2-4e73-a2c4-f9b36d44ec2d/index.html",
+            "slug": "move-from-drupal",
+            "order": 1,
+            "parent": "item-f8e8779a-1804-42b2-a9ae-fc790f417ccd",
+            "title": "Move from Drupal",
+            "description": "What your Drupal site becomes in HAX: content types, Paragraphs, Views, blocks and modules, what is missing, and the steps to move.",
+            "metadata": {
+                "published": true,
+                "locked": false,
+                "hideInMenu": false,
+                "created": 1798785436,
+                "updated": 1798785436,
+                "images": [],
+                "videos": []
+            }
+        },
+        {
+            "id": "item-986f1b92-3322-4c62-b348-07fb64055b9f",
+            "indent": 2,
+            "location": "pages/item-986f1b92-3322-4c62-b348-07fb64055b9f/index.html",
+            "slug": "move-from-joomla",
+            "order": 2,
+            "parent": "item-f8e8779a-1804-42b2-a9ae-fc790f417ccd",
+            "title": "Move from Joomla",
+            "description": "What your Joomla site becomes in HAX: articles, menus, modules, templates and extensions, what is missing, and the steps to move.",
+            "metadata": {
+                "published": true,
+                "locked": false,
+                "hideInMenu": false,
+                "created": 1798785437,
+                "updated": 1798785437,
+                "images": [],
+                "videos": []
+            }
+        },
+        {
+            "id": "item-58534b95-73b8-4759-a430-d440c94888d0",
+            "indent": 2,
+            "location": "pages/item-58534b95-73b8-4759-a430-d440c94888d0/index.html",
+            "slug": "move-from-grav",
+            "order": 3,
+            "parent": "item-f8e8779a-1804-42b2-a9ae-fc790f417ccd",
+            "title": "Move from Grav",
+            "description": "What your Grav site becomes in HAX: markdown pages, modular pages, Flex objects, themes and plugins, what is missing, and the steps to move.",
+            "metadata": {
+                "published": true,
+                "locked": false,
+                "hideInMenu": false,
+                "created": 1798785438,
+                "updated": 1798785438,
+                "images": [],
+                "videos": []
             }
         },
         {

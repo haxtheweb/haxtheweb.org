@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://haxtheweb.org/migrate</loc>
-    <lastmod>2026-11-19T19:23:25.000Z</lastmod>
+    <lastmod>2027-01-01T06:45:59.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
@@ -107,5 +107,29 @@
     <lastmod>2026-12-07T19:12:56.000Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-wordpress</loc>
+    <lastmod>2027-01-01T06:45:57.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-drupal</loc>
+    <lastmod>2027-01-01T06:46:00.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-joomla</loc>
+    <lastmod>2027-01-01T06:46:01.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-grav</loc>
+    <lastmod>2027-01-01T06:46:03.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
