@@ -4,7 +4,7 @@
     <title>HAX</title>
     <link>https://haxtheweb.org/</link>
     <description>HAX: free, open web publishing you keep. Why it is for you, and every way to get it.</description>
-    <copyright>Copyright (C) 2026 https://haxtheweb.org</copyright>
+    <copyright>Copyright (C) 2027 https://haxtheweb.org</copyright>
     <language>en-US</language>
     <lastBuildDate>Sat, 28 Nov 2026 21:04:34 GMT</lastBuildDate>
     <generator>HAXcms</generator>
@@ -33,7 +33,7 @@
     <item>
       <title>Migrate</title>
       <link>https://haxtheweb.org/migrate</link>
-      <description>In HAX: two doors On the dashboard where you make a site, open Import . There are two cards. From a file takes a file and works out which importer fits. From a URL takes a link, then you say what kind of site it is. Or ask Future: open Search and commands (the glowing goggles), type &quot;import&quot; and pick a source. What comes in, and how Every source HAX imports Source Door Command line method Word (.docx) From a file docxToSite PDF From a file In HAX only, for now PowerPoint (.pptx) From a file I...</description>
+      <description>Leaving one of these? Each guide says what you have, what it becomes in HAX, what HAX does not do yet, and how to move. Plugins, widgets, posts and page builders. Content types, Paragraphs, Views and blocks. Articles, menus, modules and templates. Markdown pages, modular pages and Twig. In HAX: two doors On the dashboard where you make a site, open Import . There are two cards. From a file takes a file and works out which importer fits. From a URL takes a link, then you say what kind of site ...</description>
       <guid>https://haxtheweb.org/migrate</guid>
       <pubDate>Thu, 19 Nov 2026 19:23:25 GMT</pubDate>
     </item>
@@ -134,6 +134,34 @@
       <description>Dream it, remix it, have it, share it. The Future Traveler is HAX&apos;s mascot and its logo: a small red-helmeted time traveler with steampunk goggles, a lightbulb on a stalk named Eureka! and a green pack on his back. He is the little guy in the corner of every HAX screen, and this is the story he is telling. His story He went to the future and came back for the rest of us. On the way he stopped in every era there has been. He did not go to look. He went to collect: the best ideas of each age, t...</description>
       <guid>https://haxtheweb.org/future-traveler</guid>
       <pubDate>Mon, 07 Dec 2026 19:12:56 GMT</pubDate>
+    </item>
+    <item>
+      <title>Move from WordPress</title>
+      <link>https://haxtheweb.org/move-from-wordpress</link>
+      <description>Most WordPress sites are pages, a menu, a contact form and a handful of plugins that keep the rest running. All of that has a place in HAX. This page says what becomes of each part, what HAX cannot do yet, and how to move. A good time to move if Your site is pages, news, events and forms. You are tired of updates, security plugins and a database to look after. You want to own the whole site as files, and host it for little or nothing. Wait if you need A shop, or forms that take a payment. The...</description>
+      <guid>https://haxtheweb.org/move-from-wordpress</guid>
+      <pubDate>Fri, 01 Jan 2027 06:37:15 GMT</pubDate>
+    </item>
+    <item>
+      <title>Move from Drupal</title>
+      <link>https://haxtheweb.org/move-from-drupal</link>
+      <description>Drupal gives you parts to build a system from. Many Drupal sites ended up being pages, a few lists and a form, with a team to keep it all upgraded. If that is yours, HAX is a smaller thing to own. If you built an application, read the gaps first. A good time to move if Your site is mostly pages, news, events and contact forms. A major version upgrade is coming and you would rather not. Editors find the forms hard, and want to write on the page itself. Wait if you need Many roles, or rules on ...</description>
+      <guid>https://haxtheweb.org/move-from-drupal</guid>
+      <pubDate>Fri, 01 Jan 2027 06:37:16 GMT</pubDate>
+    </item>
+    <item>
+      <title>Move from Joomla</title>
+      <link>https://haxtheweb.org/move-from-joomla</link>
+      <description>Joomla keeps articles in one place, menus in another and modules in a third, and a page is where they meet. In HAX a page is one thing: its words, its place in the menu and its address together. This page says what becomes of each part of a Joomla site. A good time to move if Your site is articles, menus, a few modules and a form. You are facing a template or an extension that has no version for the next Joomla. You want one place to edit a page, on the page. Wait if you need A shop such as V...</description>
+      <guid>https://haxtheweb.org/move-from-joomla</guid>
+      <pubDate>Fri, 01 Jan 2027 06:37:17 GMT</pubDate>
+    </item>
+    <item>
+      <title>Move from Grav</title>
+      <link>https://haxtheweb.org/move-from-grav</link>
+      <description>Grav and HAX agree on the main thing: a site should be files you can read, with no database. Moving is less a rescue than a change of editor. You write on the page instead of in markdown, and pages are made of blocks that explain themselves to screen readers and search engines. A good time to move if People who do not write markdown have to keep the site up. You want richer pages without writing Twig. You want a site that also works as plain files on a free host. Wait if you need To keep writ...</description>
+      <guid>https://haxtheweb.org/move-from-grav</guid>
+      <pubDate>Fri, 01 Jan 2027 06:37:18 GMT</pubDate>
     </item>
   </channel>
 </rss>

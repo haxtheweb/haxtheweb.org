@@ -108,4 +108,28 @@
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-wordpress</loc>
+    <lastmod>2027-01-01T06:37:15.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-drupal</loc>
+    <lastmod>2027-01-01T06:37:16.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-joomla</loc>
+    <lastmod>2027-01-01T06:37:17.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://haxtheweb.org/move-from-grav</loc>
+    <lastmod>2027-01-01T06:37:18.000Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
